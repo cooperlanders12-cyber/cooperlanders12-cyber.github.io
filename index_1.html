@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooper Landers</title>
+<meta name="claude:search" content="Personal portfolio site for Cooper Landers, an IT and networking student aiming for network administration. Shows his home lab (Proxmox server, Cisco switches, VLANs, pfSense), technical skills, certifications (Security+, CCNA), projects, and helpdesk internship. A resume-style one-page professional site with dark and light themes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cooper Landers — IT & Networking Portfolio">
+<meta property="og:description" content="Aspiring network administrator. Home lab with Cisco switching, VLANs, pfSense, and a Proxmox server stack.">
+<meta property="og:url" content="https://cooperlanders12-cyber.github.io">
+<meta property="og:image" content="https://cooperlanders12-cyber.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cooper Landers — IT & Networking Portfolio">
+<meta name="twitter:description" content="Aspiring network administrator. Home lab with Cisco switching, VLANs, pfSense, and a Proxmox server stack.">
+<meta name="twitter:image" content="https://cooperlanders12-cyber.github.io/preview.png">
+<link rel="artifact-thumbnail" href="preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: single-column reading spine, max ~820px, section grids wrap to one column on phones.
+   Type: Sora (display) + IBM Plex Sans (body) + IBM Plex Mono (eyebrow labels). */
+:root{
+  --bg:#f3f6f8;
+  --surface:#ffffff;
+  --surface-2:#e9eef2;
+  --text:#14212c;
+  --muted:#53636f;
+  --border:#d7dfe6;
+  --accent:#0d6f8a;
+  --accent-soft:#e2f0f4;
+  --on-accent:#ffffff;
+  --good:#1f7a4d;
+  --warn:#9a5b12;
+  --shadow:0 1px 2px rgba(20,33,44,.06),0 8px 24px rgba(20,33,44,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d151d;
+    --surface:#141f29;
+    --surface-2:#1b2834;
+    --text:#e6edf3;
+    --muted:#93a3b1;
+    --border:#263643;
+    --accent:#34b4d2;
+    --accent-soft:#122a33;
+    --on-accent:#07141a;
+    --good:#4cc38a;
+    --warn:#d9a441;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d151d;
+  --surface:#141f29;
+  --surface-2:#1b2834;
+  --text:#e6edf3;
+  --muted:#93a3b1;
+  --border:#263643;
+  --accent:#34b4d2;
+  --accent-soft:#122a33;
+  --on-accent:#07141a;
+  --good:#4cc38a;
+  --warn:#d9a441;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:15px;letter-spacing:.02em}
+.brand b{color:var(--accent)}
+.nav{display:flex;gap:22px}
+.nav a{color:var(--muted);font-size:14.5px}
+.nav a:hover{color:var(--text);text-decoration:none}
+@media(max-width:620px){.nav{display:none}}
+
+/* Hero */
+.hero{padding:76px 0 48px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(34px,7vw,56px);font-weight:700;margin:14px 0 0}
+.hero .role{font-size:clamp(18px,3.5vw,22px);color:var(--muted);font-weight:500;margin-top:10px;font-family:"Sora",sans-serif}
+.hero p.lead{margin:22px 0 0;max-width:60ch;color:var(--text)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;color:var(--muted);font-size:14.5px;font-family:"IBM Plex Mono",monospace}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;font-weight:600;font-size:15px;border:1px solid var(--border)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.primary:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.ghost{background:var(--surface);color:var(--text)}
+.btn.ghost:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+
+/* Sections */
+section{padding:44px 0;border-top:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.sec-head .num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent)}
+.sec-head h2{font-size:clamp(22px,4vw,28px);font-weight:600}
+.prose p{margin:0 0 14px;max-width:65ch}
+.prose p:last-child{margin-bottom:0}
+
+/* Cards */
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.grid.two,.grid.three{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 18px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.card .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.card ul li{margin:4px 0}
+
+/* Skills */
+.skills{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:620px){.skills{grid-template-columns:1fr}}
+.skillgroup h3{font-size:14px;font-family:"IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:5px 10px;font-size:13.5px;color:var(--text);font-family:"IBM Plex Mono",monospace}
+
+/* Experience / timeline */
+.item{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border-bottom:0}
+.item .when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
+.item h3{font-size:17px;font-weight:600}
+.item .org{color:var(--accent);font-size:14.5px;font-family:"IBM Plex Mono",monospace;margin-top:2px}
+.item ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.item ul li{margin:5px 0}
+@media(max-width:620px){.item{grid-template-columns:1fr;gap:6px}}
+
+/* Cert pills */
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-family:"IBM Plex Mono",monospace;padding:3px 9px;border-radius:999px;border:1px solid var(--border)}
+.pill.done{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--border))}
+.pill.prog{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--border))}
+
+/* Footer */
+footer{padding:40px 0 60px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.footlinks{display:flex;gap:18px;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.note{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--text);margin-top:20px;font-family:"IBM Plex Mono",monospace}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">cooper<b>@</b>landers:~$</div>
+    <nav class="nav">
+      <a href="#lab">Home lab</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Network Administration</div>
+    <h1>Cooper Landers</h1>
+    <div class="role">IT &amp; Networking Student · Future Network Administrator</div>
+    <p class="lead">Second-year IT/networking student and healthcare IT intern who learns by building. I run a physical home lab with enterprise Cisco switching, segmented VLANs, and a virtualized server stack &mdash; the hands-on side of everything I study for the CCNA and Security+.</p>
+    <div class="meta">
+      <span><i class="dot"></i>Waverly, Iowa</span>
+      <span><i class="dot"></i>Hawkeye Community College</span>
+      <span><i class="dot"></i>Open to network admin / IT roles</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#lab">Explore the home lab</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="prose">
+      <p>I came to IT the long way &mdash; a few years of hourly jobs before college and a knack for being the family tech person. What started as curiosity turned into a career goal: network administration.</p>
+      <p>By day I'm a Desktop/Helpdesk Technician intern at a hospital, working with real endpoints, patching, and healthcare software. At home I treat a Dell PowerEdge server and two Cisco switches as my practice range, rebuilding the kind of infrastructure I want to run professionally. I'd rather learn a concept by configuring it than only reading about it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Home lab</h2></div>
+    <div class="prose" style="margin-bottom:24px">
+      <p>A production-style lab built on a Dell PowerEdge R520 running Proxmox VE, fronted by two managed Cisco switches. It's where I practice switching, routing, segmentation, virtualization, and monitoring &mdash; most of what a junior network admin does day to day.</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="k">Networking</div>
+        <h3>Cisco switching &amp; segmentation</h3>
+        <ul>
+          <li>2× Cisco Catalyst 2960 / 2960X, hardened IOS baseline</li>
+          <li>LACP EtherChannel trunk, Rapid-PVST spanning tree</li>
+          <li>Four 802.1Q VLANs (users / servers / IoT / mgmt)</li>
+          <li>pfSense router-on-a-stick for inter-VLAN routing &amp; firewall rules</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">Virtualization</div>
+        <h3>Proxmox VE host</h3>
+        <ul>
+          <li>Dell R520, dual Xeon, ECC RAM, hardware RAID</li>
+          <li>~30 LXC containers and KVM virtual machines</li>
+          <li>Dedicated backup array with scheduled, restore-tested backups</li>
+          <li>Windows Server + Active Directory and Kali attack-lab VMs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">Services</div>
+        <h3>Self-hosted stack</h3>
+        <ul>
+          <li>Internal DNS (Pi-hole) with a wildcard domain</li>
+          <li>Reverse proxy fronting every service</li>
+          <li>Tailscale mesh VPN for secure remote access</li>
+          <li>Media, photos, docs, and password management</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">Monitoring &amp; docs</div>
+        <h3>Operations</h3>
+        <ul>
+          <li>LibreNMS polling switches over SNMP</li>
+          <li>Oxidized backing up device configs automatically</li>
+          <li>NetBox as the IPAM / source of truth</li>
+          <li>Uptime Kuma with push alerts on failures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Technical skills</h2></div>
+    <div class="skills">
+      <div class="skillgroup">
+        <h3>Networking</h3>
+        <div class="tags">
+          <span class="tag">VLANs / 802.1Q</span><span class="tag">Spanning Tree</span><span class="tag">EtherChannel / LACP</span><span class="tag">Inter-VLAN routing</span><span class="tag">Subnetting / VLSM</span><span class="tag">NAT</span><span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">SNMP</span><span class="tag">Cisco IOS</span><span class="tag">pfSense</span>
+        </div>
+      </div>
+      <div class="skillgroup">
+        <h3>Systems &amp; virtualization</h3>
+        <div class="tags">
+          <span class="tag">Proxmox VE</span><span class="tag">LXC / KVM</span><span class="tag">Linux (Debian)</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Hyper-V</span>
+        </div>
+      </div>
+      <div class="skillgroup">
+        <h3>Automation &amp; tooling</h3>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Ansible</span><span class="tag">Bash</span><span class="tag">Git</span><span class="tag">Reverse proxy</span><span class="tag">SQL / MariaDB</span>
+        </div>
+      </div>
+      <div class="skillgroup">
+        <h3>Security</h3>
+        <div class="tags">
+          <span class="tag">Firewalls</span><span class="tag">VPN (Tailscale / WireGuard)</span><span class="tag">Endpoint security</span><span class="tag">Patching</span><span class="tag">Kali / pentest labs</span><span class="tag">CTF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Experience &amp; education</h2></div>
+    <div class="item">
+      <div class="when">2026 &ndash; present</div>
+      <div>
+        <h3>Desktop / Helpdesk Technician Intern</h3>
+        <div class="org">Waverly Health Center</div>
+        <ul>
+          <li>Provisioned and deployed ~475 thin clients across the hospital</li>
+          <li>Handled helpdesk tickets, endpoint security, and patching</li>
+          <li>Supported healthcare software (Paragon, eClinicalWorks, Dragon)</li>
+          <li>Hands-on with NAT, structured cabling, and endpoint management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">In progress</div>
+      <div>
+        <h3>IT / Networking (A.A.S.)</h3>
+        <div class="org">Hawkeye Community College</div>
+        <ul>
+          <li>Cisco Networking Academy coursework &mdash; routing, switching, OSPF, VLSM</li>
+          <li>Windows Server administration and virtualization labs</li>
+          <li>Phi Theta Kappa · Dean's List · merit scholarship recipient</li>
+          <li>Spoke to first-year students about the IT program</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Certifications</h2></div>
+    <div class="grid three">
+      <div class="card">
+        <h3>CompTIA Security+</h3>
+        <p>SY0-701</p>
+        <p><span class="pill prog">● In progress &middot; 2027</span></p>
+      </div>
+      <div class="card">
+        <h3>Cisco CCNA</h3>
+        <p>200-301</p>
+        <p><span class="pill prog">● Planned &middot; 2027</span></p>
+      </div>
+      <div class="card">
+        <h3>Cisco Networking Academy</h3>
+        <p>Routing &amp; switching track</p>
+        <p><span class="pill done">● Coursework complete</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><h2>Projects</h2></div>
+    <div class="prose" style="margin-bottom:22px"><p>Configs, diagrams, and documentation for the lab live on GitHub &mdash; <a href="https://github.com/cooperlanders12-cyber/homelab" target="_blank" rel="noopener">github.com/cooperlanders12-cyber/homelab</a>.</p></div>
+    <div class="grid two">
+      <div class="card">
+        <div class="k">Networking</div>
+        <h3>pfSense VLAN lab</h3>
+        <p>Router-on-a-stick design segmenting the lab into users, servers, IoT, and management VLANs, with DHCP per segment and firewall rules controlling traffic between them.</p>
+      </div>
+      <div class="card">
+        <div class="k">Security</div>
+        <h3>CTF: boot-to-root</h3>
+        <p>Imported and attacked a deliberately vulnerable VM from a Kali box &mdash; enumeration, foothold, and privilege escalation to root, documented as a write-up.</p>
+      </div>
+      <div class="card">
+        <div class="k">Infrastructure</div>
+        <h3>Backups &amp; recovery</h3>
+        <p>Dedicated RAID1 backup array with scheduled Proxmox backups and verified test restores, separating backup storage from the VM datastore.</p>
+      </div>
+      <div class="card">
+        <div class="k">Linux / networking</div>
+        <h3>Crossplay game server</h3>
+        <p>Dockerized Minecraft server with cross-platform play and secure remote access through tunneling &mdash; practical DNS, ports, and NAT troubleshooting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
+    <div class="prose">
+      <p>I'm looking for network administration and IT infrastructure roles, and I'm always happy to talk shop about home labs and Cisco gear.</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:cooperlanders11@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/cooperlanders12-cyber" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/cooper-landers-2134a2358/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Cooper Landers · Waverly, Iowa</div>
+    <div class="footlinks">
+      <a href="#lab">Home lab</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
